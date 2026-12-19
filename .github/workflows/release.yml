@@ -12,7 +12,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # gh release create
+      id-token: write # Marketplace Trusted Publishing (OIDC)
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -35,10 +36,9 @@ jobs:
       # native dependencies (keytar, vsce-sign) unless they are explicitly allowed.
       - run: npx --yes @vscode/vsce package --out "vscode-rmt-${GITHUB_REF_NAME#v}.vsix"
 
+      # Trusted Publishing: the Marketplace trusts this repository's release.yml, so no token is stored.
       - name: Publish to the Marketplace
-        run: npx --yes @vscode/vsce publish --packagePath vscode-rmt-*.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce publish --oidc --packagePath vscode-rmt-*.vsix
 
       - name: Create the GitHub Release
         run: |

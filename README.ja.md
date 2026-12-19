@@ -63,7 +63,7 @@ pnpm test   # コンパイル、lint、Jest のテストを実行
 1. `package.json` のバージョンを上げ、`CHANGELOG.md` にその版の節を追加します。
 2. コミットしてから、同じバージョンのタグを push します：`git tag v1.2.0 && git push origin v1.2.0`
 
-`Release` ワークフローがテストを実行し、Marketplace に公開し、VSIX を添付した GitHub Release を作成します。Marketplace のトークンをリポジトリの Secret `VSCE_PAT` に登録しておく必要があります。
+`Release` ワークフローがテストを実行し、Marketplace に公開し、VSIX を添付した GitHub Release を作成します。Marketplace への公開は Trusted Publishing（OIDC）で行うため、トークンは不要です。publisher `zero3` の管理画面に、このリポジトリの `release.yml` を信頼するポリシーを登録しておきます。
 
 ## ライセンス
 
